@@ -354,7 +354,7 @@ class TextEditorPF2e extends foundry.applications.ux.TextEditor {
             classes: ["effect-area"],
             dataset: { distance, effectArea: "", ...R.pick(params, ["type", "traits", "itemUuid"]) },
         });
-        if (params.type === "line") html.dataset.width = params.width || "1";
+        if (params.type === "line") html.dataset.width = params.width || "5";
         return html;
     }
 
@@ -873,7 +873,7 @@ function getCheckDC({
             ...params.traits.map((t) => `item:trait:${t}`),
             ...params.extraRollOptions,
         ]);
-        const statistic = actor.getStatistic(params.against)?.clone({ rollOptions });
+        const statistic = actor.getStatistic(params.against, { item: item ?? null })?.clone({ rollOptions });
         return String(statistic?.dc.value ?? 0);
     }
 
